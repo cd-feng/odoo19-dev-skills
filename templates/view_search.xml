@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_my_model_search" model="ir.ui.view">
+        <field name="name">my.module.model.view.search</field>
+        <field name="model">my.module.model</field>
+        <field name="arch" type="xml">
+            <search string="搜索我的模型">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter string="归档" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="分组">
+                    <filter string="合作伙伴" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

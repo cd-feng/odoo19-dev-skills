@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="my_module.MyOwlComponent" owl="1">
+        <div class="o_my_owl_component p-3 h-100 overflow-auto">
+            <div class="container-fluid">
+                <div class="row mb-3">
+                    <div class="col">
+                        <h1 class="text-primary" t-esc="title"/>
+                    </div>
+                </div>
+                
+                <!-- 错误提示 -->
+                <div t-if="state.error" class="alert alert-danger" role="alert">
+                    <i class="fa fa-exclamation-triangle me-2"/>
+                    <t t-esc="state.error"/>
+                </div>
+
+                <div class="row g-3">
+                    <!-- 计数器卡片 -->
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-header">状态与响应式</div>
+                            <div class="card-body">
+                                <h3 class="card-title text-center" t-esc="state.counter"/>
+                                <button class="btn btn-primary w-100" t-on-click="increment">
+                                    <i class="fa fa-plus me-1"/> 增加
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 动作卡片 -->
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-header">动作与服务</div>
+                            <div class="card-body d-flex flex-column gap-2">
+                                <button class="btn btn-secondary" t-on-click="openPartners">
+                                    <i class="fa fa-external-link me-1"/> 打开合作伙伴 (Action)
+                                </button>
+                                <button class="btn btn-info text-white" t-on-click="callServerAction">
+                                    <i class="fa fa-server me-1"/> 调用 ORM 方法
+                                </button>
+                                <button class="btn btn-warning text-white" t-on-click="controllerCall">
+                                    <i class="fa fa-bolt me-1"/> RPC 调用 (Controller)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 数据列表卡片 -->
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                数据获取
+                                <span t-if="state.loading" class="spinner-border spinner-border-sm float-end" role="status"/>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li t-foreach="state.partners" t-as="partner" t-key="partner.id" class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span t-esc="partner.name"/>
+                                    <small class="text-muted" t-esc="partner.email or ''"/>
+                                </li>
+                                <li t-if="!state.loading and !state.partners.length" class="list-group-item text-muted">
+                                    未找到合作伙伴。
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_my_model_tree" model="ir.ui.view">
+        <field name="name">my.module.model.view.list</field>
+        <field name="model">my.module.model</field>
+        <field name="arch" type="xml">
+            <list string="我的模型" multi_edit="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="active" widget="boolean_toggle"/>
+                <field name="create_date" optional="show"/>
+            </list>
+        </field>
+    </record>
+</odoo>
