@@ -1,35 +1,6 @@
 ---
 name: odoo-19-development
 description: Odoo 19 开发权威指南。包含 Python/XML/JS (OWL 2.0) 最佳实践、项目结构规范、测试指引及代码模板。适用于构建高质量企业级应用。
-capabilities:
-  - 构建遵循 Odoo 19 架构规范的模块
-  - 编写高效的 Python ORM 代码和业务逻辑
-  - 设计现代化的 XML 视图 (Form, List, Kanban, Search)
-  - 开发 OWL 2.0 前端组件
-  - 创建 QWeb 报表
-  - 实施自动化测试 (TransactionCase)
-examples:
-  - |
-    ```python
-    # 模型定义示例
-    from odoo import models, fields, api
-
-    class MyModel(models.Model):
-        _name = 'my.module.model'
-        _description = 'Description'
-
-        name = fields.Char(required=True)
-        active = fields.Boolean(default=True)
-        
-        @api.depends('name')
-        def _compute_display_name(self):
-            for record in self:
-                record.display_name = f"My {record.name}"
-    ```
-references:
-  - https://www.odoo.com/documentation/19.0
-  - https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html
-  - https://www.odoo.com/documentation/19.0/developer/reference/frontend/owl_components.html
 ---
 
 # Odoo 19 开发技能指南
